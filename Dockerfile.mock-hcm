@@ -1,0 +1,16 @@
+# Mock HCM server — for development and testing only
+FROM node:23-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY tsconfig.json ./
+COPY mock-hcm ./mock-hcm
+
+ENV HCM_MOCK_PORT=3001
+
+EXPOSE 3001
+
+CMD ["npx", "ts-node", "-r", "tsconfig-paths/register", "mock-hcm/server.ts"]
